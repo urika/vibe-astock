@@ -76,6 +76,17 @@ def is_weekend(date: str) -> bool:
     return datetime.datetime.strptime(date, "%Y-%m-%d").date().weekday() >= 5
 
 
+def is_weekend_safe(date: str) -> bool:
+    """安全版 is_weekend：空字符串或非法日期返回 False，合法日期按 is_weekend 判。"""
+    if not date:
+        return False
+    try:
+        date_obj = datetime.datetime.strptime(date, "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return False
+    return is_weekend(date_obj.strftime("%Y-%m-%d"))
+
+
 def is_today(date: str) -> bool:
     return date == china_today()  # 上海时区
 

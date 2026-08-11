@@ -4401,3 +4401,37 @@ class TestVerificationItemsCarryBaseline:
         assert rs._with_baselines(None) is None
         assert rs._with_baselines({"focus": None}) == {"focus": None}
         assert rs._with_baselines({}) == {}
+
+
+# ---------------------------------------------------------------- is_weekend_safe
+@pytest.mark.unit
+class TestIsWeekendSafe:
+    """空字符串或非法日期返回 False，合法日期按 is_weekend 判断"""
+
+    def test_weekend_saturday(self):
+        import unittest  # noqa: F401  确保可被 pytest 或 unittest 收集
+
+        from duanxian.util import is_weekend_safe
+
+        assert is_weekend_safe("2026-08-15") is True   # 周六
+
+    def test_weekday_monday(self):
+        import unittest  # noqa: F401  确保可被 pytest 或 unittest 收集
+
+        from duanxian.util import is_weekend_safe
+
+        assert is_weekend_safe("2026-08-17") is False  # 周一
+
+    def test_invalid_format(self):
+        import unittest  # noqa: F401  确保可被 pytest 或 unittest 收集
+
+        from duanxian.util import is_weekend_safe
+
+        assert is_weekend_safe("2026/01/01") is False
+
+    def test_empty_string(self):
+        import unittest  # noqa: F401  确保可被 pytest 或 unittest 收集
+
+        from duanxian.util import is_weekend_safe
+
+        assert is_weekend_safe("") is False
